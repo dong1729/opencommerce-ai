@@ -6,7 +6,11 @@ export function analyze(text = "") {
       .toLowerCase()
       .normalize("NFC")
       .replace(/không tệ|not bad/g, "good")
-      .replace(/không (tốt|đẹp|hài lòng)|not good/g, "bad");
+      .replace(
+        /(^|[^\p{L}])không\s+(?:tốt|đẹp|hài lòng|bền|nhanh|ổn)(?!\p{L})/gu,
+        "$1bad",
+      )
+      .replace(/not good/g, "bad");
     const pos =
       /(^|[^\p{L}])(tốt|đẹp|ổn|nhanh|ưng|hài lòng|bền|good|great|love|fast|excellent)(?!\p{L})/u.test(
         row,

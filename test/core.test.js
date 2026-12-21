@@ -7,6 +7,14 @@ test("ignore blanks and classify mixed feedback conservatively", () =>
     analyze("Tốt nhưng chậm\n\nkhông tốt\nnot bad\nOK"),
     [1, 2, 1],
   ));
+test("Vietnamese negation reverses only the following positive keyword", () => {
+  for (const word of ["bền", "nhanh", "ổn"]) {
+    assert.deepEqual(analyze(word), [1, 0, 0]);
+    assert.deepEqual(analyze("không " + word), [0, 0, 1]);
+    assert.deepEqual(analyze("Đẹp nhưng không " + word), [0, 1, 0]);
+  }
+  assert.deepEqual(analyze("Giao hàng KHÔNG  NHANH!"), [0, 0, 1]);
+});
 test("deduplicate keywords and facts", () =>
   assert.equal(
     draft({ name: "Bình nước", keyword: "bình", features: "Inox;Inox" }).title,
