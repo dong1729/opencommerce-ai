@@ -4,6 +4,12 @@
 
 Turn product details into a Shopee or TikTok Shop listing in Vietnamese or English. Start with a keyword, paste the product specifications and copy a title, description and photo prompt. A local Ollama model can rewrite the draft without a cloud API key.
 
+## First contribution · Bắt đầu đóng góp
+
+**Can you make the studio work better for a seller?** Try the [live demo](https://dong1729.github.io/opencommerce-ai/), then pick an [open starter issue](https://github.com/dong1729/opencommerce-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee). Check the comments for work in progress and share your proposed test case. No API key or model download is needed for template work. [See the first PR guide](CONTRIBUTING.md).
+
+**Bạn có thể thử ngay** bằng cách nhập “Đẹp nhưng không bền” vào ô đánh giá. Đây là ví dụ về một lỗi đã được [Eljees sửa trong PR #4](https://github.com/dong1729/opencommerce-ai/pull/4). Bạn thấy trường hợp nào khác? [Gửi ví dụ đã ẩn dữ liệu cá nhân](https://github.com/dong1729/opencommerce-ai/issues/new/choose) hoặc [chọn việc đang cần hỗ trợ](https://github.com/dong1729/opencommerce-ai/contribute). Có thể trao đổi bằng tiếng Việt hoặc tiếng Anh.
+
 ## Choose a mode
 
 | Feature | GitHub Pages | Local server |

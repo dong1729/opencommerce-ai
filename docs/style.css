@@ -250,3 +250,14 @@ output {
 .row {
   flex-wrap: wrap;
 }
+.join {
+  margin-top: 22px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #e2f4e6;
+  border-radius: 16px;
+}
+.join a { text-decoration: underline; text-underline-offset: 3px; }
