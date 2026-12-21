@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>OpenCommerce AI</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <strong><i>◒</i> OpenCommerce <em>AI</em></strong
+      ><select id="lang" aria-label="Language">
+        <option value="vi">Tiếng Việt</option>
+        <option value="en">English</option></select
+      ><a href="https://github.com/dong1729/opencommerce-ai">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="bar">
+      <div>
+        <small>OPENCOMMERCE / STUDIO</small>
+        <h1 data-en="Product studio">Soạn nội dung bán hàng</h1>
+      </div>
+      <div>
+        <button id="sample" data-en="↓ Excel template">↓ Mẫu Excel</button>
+        <button id="bulk" data-en="↑ Import Excel">↑ Nhập Excel</button
+        ><input type="file" hidden id="file" accept=".xlsx" />
+      </div>
+    </div>
+    <div class="grid">
+      <form>
+        <div class="row">
+          <h2 data-en="Product details">Thông tin sản phẩm</h2>
+          <div>
+            <button id="clear" type="button" data-en="Clear">Xóa</button>
+            <button type="button" id="example" data-en="Try example">
+              Dùng mẫu
+            </button>
+          </div>
+        </div>
+        <label
+          ><span data-en="Marketplace">Kênh bán</span
+          ><select id="channel">
+            <option>Shopee</option>
+            <option>TikTok Shop</option>
+          </select></label
+        >
+        <label
+          ><span data-en="Product name">Tên sản phẩm</span
+          ><input id="name" required maxlength="160"
+        /></label>
+        <label
+          ><span data-en="Search keyword">Từ khóa tìm kiếm</span
+          ><input id="keyword" maxlength="90"
+        /></label>
+        <label
+          ><span data-en="Features · one per line"
+            >Đặc điểm · mỗi dòng một ý</span
+          ><textarea id="features" rows="3" maxlength="3000"></textarea>
+        </label>
+        <label
+          ><span data-en="Customer reviews · one per line"
+            >Đánh giá khách hàng · mỗi dòng một nhận xét</span
+          ><textarea id="reviews" rows="3" maxlength="5000"></textarea>
+        </label>
+        <label id="local" hidden
+          ><input type="checkbox" id="ai" />
+          <span data-en="Rewrite with local AI (Ollama)"
+            >Viết lại bằng AI trên máy (Ollama)</span
+          ></label
+        >
+        <button class="primary" data-en="Generate listing →">
+          Tạo nội dung →
+        </button>
+      </form>
+      <section>
+        <div class="row">
+          <h2 data-en="Listing preview">Bản xem trước</h2>
+          <b id="mode"></b>
+        </div>
+        <div id="results"></div>
+        <h3 data-en="Reviews by keyword">Đánh giá theo từ khóa</h3>
+        <div id="stats"></div>
+        <p
+          class="note"
+          data-en="Check facts before publishing. Mixed or unmatched reviews count as unclear."
+        >
+          Kiểm tra thông tin trước khi đăng. Nhận xét trái chiều hoặc không khớp
+          từ khóa được xếp vào nhóm chưa rõ.
+        </p>
+      </section>
+    </div>
+    <footer>
+      OpenCommerce AI · v0.1.0
+      <span
+        data-en="Excel uses templates only · First sheet · Up to 500 products"
+        >Excel dùng mẫu có sẵn · Trang tính đầu · Tối đa 500 sản phẩm</span
+      >
+    </footer>
+  </main>
+  <output role="status" hidden></output>
+  <script src="exceljs.min.js"></script>
+  <script type="module" src="app.js"></script>
+</html>
