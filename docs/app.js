@@ -1,7 +1,6 @@
-import { draft } from "./core.js";
+import { draft, fields, MissingProductName, readProductRow } from "./core.js";
 const $ = (id) => document.getElementById(id);
 const t = (vi, en) => ($("lang").value === "vi" ? vi : en);
-const fields = ["name", "keyword", "features", "reviews"];
 const read = () =>
   Object.fromEntries(
     [...fields, "channel", "lang"].map((k) => [k, $(k).value]),
@@ -188,9 +187,8 @@ $("file").onchange = async (e) => {
     ];
     sheet.eachRow((row, n) => {
       if (n === 1) return;
-      const values = fields.map((_, i) => row.getCell(i + 1).text.trim());
-      if (!values.some(Boolean)) return;
-      if (!values[0]) throw Error();
+      const values = readProductRow(row, $("lang").value);
+      if (!values) return;
       const [name, keyword, features, reviews] = values;
       const out = draft({
         name,
@@ -213,7 +211,8 @@ $("file").onchange = async (e) => {
     notify(
       t("Số sản phẩm đã xuất", "Products exported") + " · " + (rows.length - 1),
     );
-  } catch {
+  } catch (error) {
+    if (error instanceof MissingProductName) return notify(error.message);
     notify(
       t(
         "Kiểm tra mẫu Excel, cột name, giới hạn 500 dòng và 2 MB.",

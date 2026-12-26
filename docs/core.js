@@ -83,3 +83,19 @@ export function draft({
   ].join(", ");
   return { title, description, prompt, counts: analyze(reviews) };
 }
+
+export const fields = ["name", "keyword", "features", "reviews"];
+
+export class MissingProductName extends Error {}
+
+export function readProductRow(row, lang) {
+  const values = fields.map((_, i) => row.getCell(i + 1).text.trim());
+  if (!values.some(Boolean)) return;
+  if (!values[0])
+    throw new MissingProductName(
+      lang === "vi"
+        ? `Dòng ${row.number}: Cần tên sản phẩm`
+        : `Row ${row.number}: Product name required`,
+    );
+  return values;
+}
